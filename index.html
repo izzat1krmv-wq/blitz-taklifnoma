@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blitz yil yakuni taklifnomasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bayramona, iliq, jamoaviy — bitta chiroyli taklifnoma.
+   IDEA: yopiq konvert ochilib, ichidan Blitz chaqmog'i bilan bezalgan tantana kartasi chiqadi.
+   PICTURE: katta qiya chaqmoq shakli, atrofida konfetti, 13 raqami markazda.
+   COLOUR/TYPE: Persian Blue #2529D8 fon, cyan #0DD3FF kalit so'zlar, crusta #FF7C30 aksent; Unbounded + Golos Text.
+   LAYOUT: bitta ustun, telefon birinchi, bo'limlar navbat bilan ko'k va oq. */
+:root{color-scheme:light;--blue:#2529D8;--ink:#17171A;--cyan:#0DD3FF;--org:#FF7C30;--yel:#FFBB00;--az:#0389FF;
+--bg:#fff;--txt:#17171A;--mut:#4a4b5c;--card:#f3f4ff}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.55 "Golos Text",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(44px,8vw,88px) max(6vw,18px);text-align:center;position:relative;overflow:hidden}
+.wrap{max-width:620px;margin:0 auto;position:relative}
+.lab{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--org);margin-bottom:12px}
+.blue{background:var(--blue);color:#fff}.blue .lab{color:var(--yel)}
+.cy{color:var(--cyan)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl" viewBox="0 0 531 557"><path d="M143.8 550.8C145.3 549.3 145.4 547.6 143.9 548.6C143.3 549.0 143.9 547.3 145.3 544.9C146.7 542.5 151.3 534.5 155.5 527.1C159.8 519.7 164.1 512.0 165.2 510.1C166.3 508.1 170.9 500.2 175.3 492.5C179.7 484.8 184.4 476.6 185.7 474.3C187.0 471.9 194.2 459.3 201.8 446.3C209.3 433.2 216.6 420.3 218.0 417.7C219.4 415.0 221.4 411.8 222.5 410.6C223.6 409.4 224.7 407.5 224.8 406.4C225.0 405.4 225.5 404.3 225.9 404.0C226.3 403.7 230.6 396.3 235.5 387.6C240.5 378.8 245.5 370.1 246.7 368.1C248.0 366.1 249.3 363.8 249.7 363.0C250.1 362.2 252.3 358.2 254.7 354.2C257.1 350.1 259.0 346.5 259.0 346.0C259.0 345.3 231.1 322.9 225.4 319.0C219.0 314.6 209.5 306.7 209.8 305.8C209.9 305.3 209.6 305.1 209.1 305.4C208.6 305.7 205.4 303.9 201.9 301.4C166.3 275.1 126.1 249.6 99.5 236.2C93.1 233.0 88.3 230.0 88.7 229.5C89.1 229.1 89.0 229.0 88.3 229.4C87.7 229.7 81.8 227.7 75.3 224.9C59.8 218.1 58.4 217.6 52.5 215.5C49.8 214.6 46.6 213.4 45.5 213.0C41.2 211.2 27.9 207.0 17.0 203.9C10.7 202.1 5.1 200.3 4.6 199.8L3.6 199.0L4.9 191.3C8.1 171.1 19.7 159.5 41.9 154.0C50.1 151.9 56.1 151.3 76.2 150.3L87.9 149.8L90.9 144.5C93.7 139.5 100.0 133.5 103.1 132.8C103.9 132.6 104.8 132.2 105.1 131.7C105.9 130.6 115.4 127.3 122.5 125.5C133.3 122.9 145.1 121.8 169.0 121.1L192.5 120.5L196.6 113.5C198.9 109.7 205.4 98.4 211.1 88.5C216.8 78.6 222.3 69.8 223.2 68.8C224.1 67.9 224.6 66.9 224.3 66.6C224.0 66.4 226.0 62.4 228.7 57.8C231.5 53.2 237.9 42.1 243.1 33.1C248.3 24.1 254.1 14.0 256.0 10.6L259.6 4.5L356.5 4.2C412.3 4.1 453.8 4.4 454.3 4.9C455.1 5.7 434.4 42.9 430.8 47.1C430.1 48.0 429.4 49.1 429.3 49.6C429.1 50.8 421.8 63.5 400.9 99.5C399.6 101.7 398.2 103.8 397.7 104.1C397.2 104.4 396.8 105.1 396.7 105.6C396.6 106.1 396.1 106.4 395.7 106.2C395.2 106.1 395.1 106.4 395.5 107.0C396.0 107.8 390.9 117.4 386.0 125.0C385.4 125.8 384.7 127.2 384.3 128.0C383.9 128.8 379.6 136.5 374.7 145.0C369.7 153.5 364.6 162.5 363.2 165.0C361.8 167.4 358.3 173.4 355.3 178.3C352.4 183.1 350.0 187.3 350.0 187.5C350.0 187.8 348.2 190.9 346.0 194.5C343.8 198.1 342.0 201.7 342.0 202.5L342.0 204.0L433.9 204.0L525.7 204.0L525.5 206.2C525.3 207.5 522.8 212.6 520.0 217.5C515.2 225.8 509.6 235.6 502.5 248.5C501.0 251.2 499.4 253.9 499.0 254.5C498.6 255.1 496.9 258.0 495.3 261.0C485.8 278.5 479.3 289.8 478.0 291.0C477.7 291.3 477.4 292.0 477.3 292.7C477.0 293.9 471.1 304.1 470.1 305.0C469.7 305.3 469.4 306.0 469.3 306.7C469.1 307.4 465.6 313.8 461.5 321.0C457.4 328.3 454.0 334.3 454.0 334.5C454.0 334.6 450.6 340.5 446.5 347.6C442.4 354.7 437.1 364.0 434.8 368.2C432.5 372.4 430.3 375.7 429.9 375.5C429.5 375.2 429.3 375.8 429.4 376.8C429.4 377.7 428.9 378.4 428.2 378.2C427.4 378.1 427.1 378.4 427.4 378.9C428.3 380.3 425.9 385.0 424.7 384.3C424.1 384.0 424.0 384.2 424.4 384.9C424.8 385.5 424.1 387.5 422.8 389.3C421.5 391.0 420.5 392.7 420.5 393.0C420.5 393.7 409.0 414.6 402.9 425.0C400.0 429.9 398.3 432.9 391.0 446.0C384.9 456.9 383.6 459.2 376.0 472.5C372.5 478.6 367.8 486.9 365.5 491.0C354.7 510.3 351.7 515.6 351.0 516.5C350.6 517.0 348.2 521.3 345.7 526.0C343.2 530.7 338.9 538.3 336.2 543.0L331.3 551.5L237.0 551.8L142.6 552.0L143.8 550.8Z"/></symbol></svg>
+
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:var(--blue);color:#fff;display:grid;place-items:center;padding:24px;text-align:center;transition:transform 1s cubic-bezier(.7,0,.2,1),opacity 1s}
+#gate.open{transform:translateY(-105%);opacity:.6;pointer-events:none}
+#gate .bolt{width:min(46vw,190px);margin:0 auto 26px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05) rotate(-2deg)}}
+#gate h2{font-size:clamp(22px,5.5vw,32px);font-weight:600;margin-bottom:10px}
+#gate p{margin:0 0 30px;color:#d9dbff}
+.btn{font:600 15px Unbounded,Arial,sans-serif;background:var(--org);color:#fff;border:0;border-radius:40px;padding:17px 32px;min-height:44px;cursor:pointer;box-shadow:0 10px 0 #c3531b;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(6px);box-shadow:0 4px 0 #c3531b}.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+</style>
+<div id="gate" role="dialog" aria-label="Taklifnomani ochish">
+  <div>
+    <svg class="bolt" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>
+    <div class="lab" style="color:var(--yel)">Bu taklifnoma siz uchun maxsus</div>
+    <h2>Hurmatli hamkasbimiz!</h2>
+    <p>Blitz oilasi sizni yil yakuni tantanasiga taklif qiladi</p>
+    <button class="btn" id="openBtn">Ochish uchun bosing</button>
+  </div>
+</div>
+
+<style>
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:var(--blue);color:#fff}
+.hero .bg{position:absolute;inset:-10% -30% auto auto;width:min(110vw,720px);opacity:.13;transform:rotate(8deg)}
+.logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px}
+.logo b{font:800 30px Unbounded,Arial,sans-serif;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;opacity:.8;margin-top:-2px}
+.hero h1{font-size:clamp(38px,10vw,64px);font-weight:800;margin:6px 0 18px}
+.hero .lab{color:var(--yel)}
+.hero .sub{font-size:18px;color:#dfe1ff;max-width:440px;margin:0 auto 34px}
+.big13{display:inline-flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:26px;padding:16px 26px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.big13 .d{font:800 54px/1 Unbounded,Arial,sans-serif;color:var(--blue)}
+.big13 .t{text-align:left;font-weight:600;line-height:1.3}.big13 .t span{color:var(--org)}
+.scroll{margin-top:44px;font-size:13px;color:#c9cbff}.scroll i{display:block;width:2px;height:34px;background:var(--cyan);margin:10px auto 0;animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+canvas#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<section class="band hero">
+  <svg class="bg" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#0DD3FF"/></svg>
+  <canvas id="cf" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="logo">
+      <svg width="50" height="52" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>
+      <div style="text-align:left"><b>Blitz</b><small>nemis tili markazi</small></div>
+    </div>
+    <div class="lab">Taklifnoma</div>
+    <h1>Yil yakuni <span class="cy">tantanasi</span> 2026</h1>
+    <p class="sub">Birga o'tgan bir yil, birga erishilgan natijalar uchun rahmat! Shu kunni siz bilan nishonlamoqchimiz.</p>
+    <div class="big13">
+      <div class="d">13</div>
+      <div class="t">dekabr, yakshanba<br><span>soat 10:00</span> · Millat Umidi</div>
+    </div>
+    <div class="scroll">Pastga suring<i></i></div>
+  </div>
+</section>
+
+<style>
+.cal{max-width:400px;margin:28px auto 0;background:var(--card);border-radius:24px;padding:22px 18px}
+.cal h3{font-size:18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:14px}
+.grid .h{font-size:13px;font-weight:600;color:var(--mut)}
+.grid div{aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
+.grid .x{background:var(--blue);color:#fff;font-weight:700;position:relative;box-shadow:0 0 0 5px rgba(37,41,216,.25)}
+.time{margin-top:22px;font:600 22px Unbounded,Arial,sans-serif}.time span{display:block;font:500 14px "Golos Text",Arial;color:var(--mut);margin-top:4px}
+</style>
+<section class="band">
+  <div class="wrap rv">
+    <div class="lab">Tadbir sanasi</div>
+    <h2 style="font-size:clamp(30px,7vw,44px)">13-dekabr, yakshanba</h2>
+    <div class="cal">
+      <h3>Dekabr 2026</h3>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="time">10:00<span>Boshlanish vaqti · ro'yxatdan o'tish 09:15 dan</span></div>
+  </div>
+</section>
+
+<style>
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:480px;margin:30px auto 18px}
+.cd div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:16px 4px}
+.cd b{display:block;font:800 clamp(26px,7vw,40px)/1 Unbounded,Arial,sans-serif;color:var(--cyan);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#d6d8ff}
+</style>
+<section class="band blue">
+  <div class="wrap rv">
+    <div class="lab">Tantanaga qadar</div>
+    <h2 style="font-size:clamp(26px,6vw,38px)">Sizni sabrsizlik bilan kutamiz</h2>
+    <div class="cd" id="cd">
+      <div><b id="cdD">00</b><span>kun</span></div><div><b id="cdH">00</b><span>soat</span></div>
+      <div><b id="cdM">00</b><span>daqiqa</span></div><div><b id="cdS">00</b><span>soniya</span></div>
+    </div>
+    <p id="cdMsg" style="margin:0;color:#d6d8ff"></p>
+  </div>
+</section>
+
+<style>
+.gal .lead{color:var(--mut);max-width:520px;margin:12px auto 0}
+.prizes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0}
+.prizes span{background:var(--card);border-radius:30px;padding:8px 16px;font-weight:600;font-size:15px}
+.prizes b{color:var(--org)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(6vw,18px) 8px;scrollbar-width:none;margin:0 calc(-1*max(6vw,18px))}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:none;margin:0;scroll-snap-align:center;position:relative;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(23,23,26,.18)}
+.sl img{display:block;height:clamp(300px,62vw,420px);width:auto;max-width:86vw;object-fit:cover}
+.sl figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;font-weight:600;font-size:15px;text-align:left;background:linear-gradient(transparent,rgba(10,12,60,.85))}
+.gnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
+.gnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:20px;cursor:pointer}
+.gnav button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.gnav span{font:600 15px Unbounded,Arial,sans-serif;min-width:4.5em;font-variant-numeric:tabular-nums}
+</style>
+<section class="band gal">
+  <div class="wrap rv" style="max-width:1100px">
+    <div class="lab">O'tgan yilgi tantanadan lavhalar</div>
+    <h2 style="font-size:clamp(28px,6.5vw,40px)">Bu yil navbat <span style="color:var(--blue)" class="nb">sizdami?</span></h2>
+    <p class="lead">O'tgan yil eng faol xodimlarimiz shunday mukofotlar bilan taqdirlangan edi:</p>
+    <div class="prizes"><span>✈ <b>Istanbul va Bursa</b>ga sayohat</span><span><b>Umra</b>ga yo'llanma</span><span><b>30 000 000</b> so'm</span><span>Statuetka va sovg'alar</span></div>
+    <div class="track" id="track" tabindex="0" aria-label="Suratlar galereyasi">
+      <figure class="sl"><img src="g/01.webp" alt="Chet elga sayohat sohiblari — Istanbul va Bursa" loading="lazy"><figcaption>Chet elga sayohat sohiblari — Istanbul va Bursa</figcaption></figure>
+      <figure class="sl"><img src="g/02.webp" alt="30 000 000 so'm pul mukofoti" loading="lazy"><figcaption>30 000 000 so'm pul mukofoti</figcaption></figure>
+      <figure class="sl"><img src="g/03.webp" alt="Umraga 2 kishilik yo'llanma" loading="lazy"><figcaption>Umraga 2 kishilik yo'llanma</figcaption></figure>
+      <figure class="sl"><img src="g/04.webp" alt="Sayohat sohiblari sahnada" loading="lazy"><figcaption>Sayohat sohiblari sahnada</figcaption></figure>
+      <figure class="sl"><img src="g/05.webp" alt="Statuetka va esdalik sovg'asi" loading="lazy"><figcaption>Statuetka va esdalik sovg'asi</figcaption></figure>
+      <figure class="sl"><img src="g/06.webp" alt="Yil xodimlari taqdirlandi" loading="lazy"><figcaption>Yil xodimlari taqdirlandi</figcaption></figure>
+      <figure class="sl"><img src="g/07.webp" alt="Har bir yutuq e'tirofga loyiq" loading="lazy"><figcaption>Har bir yutuq e'tirofga loyiq</figcaption></figure>
+      <figure class="sl"><img src="g/08.webp" alt="Sahnadagi quvonchli lahzalar" loading="lazy"><figcaption>Sahnadagi quvonchli lahzalar</figcaption></figure>
+      <figure class="sl"><img src="g/09.webp" alt="Fidoyi xodimlarimiz" loading="lazy"><figcaption>Fidoyi xodimlarimiz</figcaption></figure>
+      <figure class="sl"><img src="g/10.webp" alt="Taqdirlangan xodim so'z oldi" loading="lazy"><figcaption>Taqdirlangan xodim so'z oldi</figcaption></figure>
+      <figure class="sl"><img src="g/11.webp" alt="Yilning eng yaxshi xodimlari" loading="lazy"><figcaption>Yilning eng yaxshi xodimlari</figcaption></figure>
+      <figure class="sl"><img src="g/12.webp" alt="Tabriklar va qutlovlar" loading="lazy"><figcaption>Tabriklar va qutlovlar</figcaption></figure>
+      <figure class="sl"><img src="g/13.webp" alt="Minnatdorchilik lahzalari" loading="lazy"><figcaption>Minnatdorchilik lahzalari</figcaption></figure>
+      <figure class="sl"><img src="g/14.webp" alt="Zal olqishlarga to'ldi" loading="lazy"><figcaption>Zal olqishlarga to'ldi</figcaption></figure>
+      <figure class="sl"><img src="g/15.webp" alt="Butun jamoa bir zalda" loading="lazy"><figcaption>Butun jamoa bir zalda</figcaption></figure>
+      <figure class="sl"><img src="g/16.webp" alt="Tantana ishtirokchilari" loading="lazy"><figcaption>Tantana ishtirokchilari</figcaption></figure>
+    </div>
+    <div class="gnav"><button id="gPrev" aria-label="Oldingi surat">‹</button><span id="gCnt">1 / 16</span><button id="gNext" aria-label="Keyingi surat">›</button></div>
+  </div>
+</section>
+
+<style>
+.venue{background:var(--card);border-radius:28px;overflow:hidden;margin-top:26px;text-align:left}
+.venue img{display:block;width:100%;height:clamp(240px,62vw,380px);object-fit:cover;object-position:50% 62%}
+.venue .in{padding:22px 24px 26px}
+.venue h3{font-size:22px;margin-bottom:6px}
+.venue a{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:var(--blue);font-weight:600;min-height:44px}
+</style>
+<section class="band">
+  <div class="wrap rv">
+    <div class="lab">Manzil</div>
+    <h2 style="font-size:clamp(28px,6.5vw,40px)">Tantanali marosim</h2>
+    <div class="venue">
+      <img src="venue.webp" width="375" height="500" alt="Millat Umidi binosi" loading="lazy">
+      <div class="in">
+        <h3>Millat Umidi</h3>
+        <div style="color:var(--mut)">Tadbir zali · kirishda foto zona sizni kutadi</div>
+        <a href="https://maps.app.goo.gl/9P8WVNmqzpxRt6DW9">Xaritada ochish →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.prog{list-style:none;padding:0;margin:28px 0 0;text-align:left}
+.prog li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.prog li:last-child{border:0}
+.prog time{font:600 17px Unbounded,Arial,sans-serif;color:var(--yel);white-space:nowrap}
+.prog small{display:block;color:#cfd1ff;font-size:14px}
+.host{display:inline-block;margin-top:24px;background:rgba(255,255,255,.1);border-radius:40px;padding:10px 20px;font-size:15px}
+</style>
+<section class="band blue">
+  <div class="wrap rv">
+    <div class="lab">Dastur</div>
+    <h2 style="font-size:clamp(28px,6.5vw,40px)">Bizni nimalar <span class="cy">kutmoqda</span></h2>
+    <ul class="prog">
+      <li><time>09:15</time><div>Kutib olish va foto zona<small>Ro'yxatdan o'tish, lotereya chiptalari</small></div></li>
+      <li><time>10:00</time><div>Tantanali ochilish</div></li>
+      <li><time>10:10</time><div>Yil yakuni nutqi<small>Mirzohid · 2026 yil natijalari va 2027 rejalari</small></div></li>
+      <li><time>10:50</time><div>"Omad shou" o'yini<small>Lotereya va sovg'alar</small></div></li>
+      <li><time>11:00</time><div>Taqdirlash marosimi<small>Sodiq xodimlar va chet elga sayohat sohiblari</small></div></li>
+      <li><time>12:00</time><div>Jamoaviy surat va xayrlashuv</div></li>
+    </ul>
+    <div class="host">Boshlovchi: <b>Saidrasul Shuhratillaev</b></div>
+  </div>
+</section>
+
+<style>
+.letter{background:var(--card);border-radius:28px;padding:clamp(26px,5vw,40px);margin-top:24px;font-size:18px;line-height:1.65}
+.sign{margin-top:22px;font-weight:600}.sign span{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.ans{margin-top:44px}
+.ans p{color:var(--mut);margin:8px 0 22px}
+.call{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.ph{display:block;margin-top:14px;font:600 20px Unbounded,Arial,sans-serif;color:var(--txt)}
+.cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:320px;margin:0 auto}
+.ct{background:var(--card);border-radius:22px;padding:20px 18px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ct small{font-size:14px;font-weight:600;color:var(--org)}.ct .ph{margin:0}
+footer{padding:30px 18px 40px;text-align:center;font-size:13px;color:var(--mut)}
+</style>
+<section class="band">
+  <div class="wrap rv">
+    <div class="lab">Samimiy tilak</div>
+    <h2 style="font-size:clamp(28px,6.5vw,40px)">Siz bo'lmasangiz, bu yil bunday bo'lmasdi</h2>
+    <div class="letter">
+      Hurmatli hamkasbimiz! 2026 yil davomida ko'rsatgan mehnatingiz, sabr-toqatingiz va o'quvchilarimizga bergan bilimingiz uchun chin dildan minnatdormiz. Yilni barcha filiallar jamoasi bilan birga, bir zalda yakunlashni istaymiz. Sizning ishtirokingiz biz uchun katta quvonch bo'ladi.
+      <div class="sign">Hurmat bilan<span>Blitz nemis tili markazi rahbariyati</span></div>
+    </div>
+    <div class="ans">
+      <h3 style="font-size:24px">Iltimos, javob bering</h3>
+      <p>Kelishingizni 10-dekabrgacha ma'lum qiling</p>
+      <div class="cts">
+        <div class="ct"><small>HR menejer</small><span class="ph">+998 90 871 21 10</span><a class="btn call" href="tel:+998908712110">Qo'ng'iroq qilish</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Blitz nemis tili markazi · 2026</footer>
+
+<script>
+{
+  const gate=document.getElementById('gate');
+  document.getElementById('openBtn').addEventListener('click',()=>{gate.classList.add('open');burst();setTimeout(()=>gate.remove(),1100)});
+
+  const g=document.getElementById('grid');
+  const days=['Du','Se','Ch','Pa','Ju','Sh','Ya'];
+  let h=days.map(d=>`<div class="h">${d}</div>`).join('');
+  const lead=1; // 1-dekabr 2026 seshanba
+  for(let i=0;i<lead;i++)h+='<div></div>';
+  for(let d=1;d<=31;d++)h+=`<div${d===13?' class="x"':''}>${d}</div>`;
+  g.innerHTML=h;
+
+  const target=Date.UTC(2026,11,13,5,0,0); // 10:00 Toshkent (UTC+5)
+  const el=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+  const tick=()=>{
+    let s=Math.max(0,Math.floor((target-Date.now())/1000));
+    el('cdD').textContent=pad(Math.floor(s/86400));el('cdH').textContent=pad(Math.floor(s%86400/3600));
+    el('cdM').textContent=pad(Math.floor(s%3600/60));el('cdS').textContent=pad(s%60);
+    el('cdMsg').textContent=s===0?'Tantana boshlandi — xush kelibsiz!':'';
+  };
+  tick();setInterval(tick,1000);
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+
+
+  const tr=document.getElementById('track'),sls=[...tr.children],cnt=document.getElementById('gCnt');
+  let cur=0;
+  const go=i=>{cur=Math.max(0,Math.min(sls.length-1,i));sls[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})};
+  document.getElementById('gPrev').addEventListener('click',()=>go(cur-1));
+  document.getElementById('gNext').addEventListener('click',()=>go(cur+1));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  const sync=()=>{const c=tr.scrollLeft+tr.clientWidth/2;let best=0,d=1e9;sls.forEach((x,k)=>{const m=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(m<d){d=m;best=k}});cur=best;cnt.textContent=(cur+1)+' / '+sls.length};
+  let st=0;tr.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(sync,80)});
+  const cv=document.getElementById('cf'),cx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let parts=[],raf=0;
+  function burst(){
+    if(reduce)return;
+    const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;
+    const cols=['#0DD3FF','#FF7C30','#FFBB00','#ffffff','#0389FF'];
+    parts=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height*.5,vx:(Math.random()-.5)*2*devicePixelRatio,vy:(2+Math.random()*3)*devicePixelRatio,s:(4+Math.random()*6)*devicePixelRatio,a:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+    cancelAnimationFrame(raf);const t0=performance.now();
+    const step=t=>{cx.clearRect(0,0,cv.width,cv.height);
+      for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+      if(t-t0<5000)raf=requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};
+    raf=requestAnimationFrame(step);
+  }
+}
+</script>
+</body>
+</html>
