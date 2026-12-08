@@ -115,9 +115,26 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .road li.now .mk{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(37,41,216,.2)}
 .road li.now .r{color:var(--blue)}
 .road li.goal .mk{background:#fff;border:3px dashed var(--org);color:var(--org)}.road li.goal .r{color:var(--org)}
-.sum{margin-top:22px;background:var(--card);border-radius:22px;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-.sum div{font-weight:600}.sum small{display:block;font-weight:400;color:#6b6d85;font-size:14px}
-.sum b{font:800 22px Unbounded,Arial;color:var(--blue);white-space:nowrap}
+.card{position:relative;overflow:hidden;margin-top:26px;border-radius:24px;padding:22px 22px 20px;color:#fff;aspect-ratio:1.586;max-height:340px;display:flex;flex-direction:column;
+background:radial-gradient(120% 90% at 100% 0%,#0DD3FF 0%,rgba(13,211,255,0) 55%),linear-gradient(135deg,#2529D8 0%,#1a1db0 55%,#17171A 130%);box-shadow:0 22px 44px rgba(37,41,216,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:shine 3.2s 1.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.cbg{position:absolute;right:-18%;bottom:-30%;width:70%;opacity:.08}
+.ctop{display:flex;justify-content:space-between;align-items:center;position:relative}
+.cbr{display:inline-flex;align-items:center;gap:8px;font:800 16px Unbounded,Arial,sans-serif}
+.cst{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 10px}
+.chip{flex:none;width:46px;height:34px;border-radius:7px;margin:14px 0 0;background:linear-gradient(135deg,#ffd76a,#FFBB00 50%,#d99500);position:relative;display:grid;grid-template-rows:repeat(3,1fr);padding:5px 6px;gap:3px}
+.chip i{border:1px solid rgba(120,80,0,.45);border-radius:2px}
+.clab{margin-top:auto;font-size:13px;color:#d9dbff;position:relative}
+.cbal{display:flex;align-items:baseline;gap:8px;position:relative}
+.cbal b{font:800 clamp(30px,9vw,42px)/1.1 Unbounded,Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbal span{font:600 16px Unbounded,Arial,sans-serif;color:#0DD3FF}
+.cbot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;position:relative}
+.cbot small{display:block;font-size:11px;color:#c9cbff}
+.cbot span{font:600 14px Unbounded,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.cbot .cr{text-align:right;flex:none}
+.cin{position:absolute;right:20px;top:58px;font:800 16px Unbounded,Arial;color:#FFBB00;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.cin.on{opacity:1;transform:none}
 .motto{margin:26px 0 0;font:600 18px/1.45 Unbounded,Arial,sans-serif;text-align:center;color:var(--blue)}
 footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
 </style>
@@ -127,7 +144,15 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
     <h2 id="nH"></h2>
     <p class="gap" id="nGap"></p>
     <ol class="road" id="road"></ol>
-    <div class="sum"><div>Shu oy jami ishlab olingan bonus<small id="sumSm"></small></div><b id="sumB"></b></div>
+    <div class="card" aria-label="Bonus hisobi">
+      <svg class="cbg" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>
+      <div class="ctop"><span class="cbr"><svg width="22" height="23" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>Blitz Bonus</span><span class="cst">Faol</span></div>
+      <div class="chip" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="clab">Bonus hisobingizda</div>
+      <div class="cbal"><b id="sumB">0</b><span>so'm</span></div>
+      <div class="cbot"><div><small>Karta egasi</small><span id="cHold">BLITZ ADMINI</span></div><div class="cr"><small>Bosqichlar</small><span id="sumSm"></span></div></div>
+      <div class="cin" id="cIn"></div>
+    </div>
     <p class="motto" id="motto"></p>
     <footer>Blitz nemis tili markazi · Rahbariyat</footer>
   </div>
@@ -147,8 +172,18 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   $('who').textContent='Siz oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
   $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';
   const earned=(i+1)*100000;
-  $('sumB').textContent=fmt(earned)+' so\'m';
-  $('sumSm').textContent=(i+1)+' ta bosqich yopildi, 4 tadan';
+  $('sumSm').textContent=(i+1)+' / 4';
+  if(name)$('cHold').textContent=name;
+  $('cIn').textContent='+100 000 so\'m';
+  let cardDone=false;
+  const runCard=()=>{if(cardDone)return;cardDone=true;const from=earned-100000;
+    if(reduce){$('sumB').textContent=fmt(earned);$('cIn').classList.add('on');return}
+    $('sumB').textContent=fmt(from);$('cIn').classList.add('on');
+    const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);$('sumB').textContent=fmt(Math.round((from+100000*(1-Math.pow(1-k,3)))/1000)*1000);if(k<1)requestAnimationFrame(f)};
+    setTimeout(()=>requestAnimationFrame(f),400)};
+  $('sumB').textContent=fmt(earned-100000);
+  const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!document.getElementById('gate')){runCard();cio.disconnect()}},{threshold:.6});
+  cio.observe(document.querySelector('.card'));
   $('road').innerHTML=S.map((s,k)=>{
     const c=k<i?'done':k===i?'now':k===i+1?'goal':'';
     const st=k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
@@ -182,7 +217,7 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
     if(reduce){$('pct').textContent=p+'%';return}
     const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);$('pct').textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
   }
-  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove()},950);setTimeout(()=>{count();burst()},350)});
+  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove();if(!cardDone){cio.disconnect();cio.observe(document.querySelector('.card'))}},950);setTimeout(()=>{count();burst()},350)});
 }
 </script>
 </body>
