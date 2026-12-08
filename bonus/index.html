@@ -138,7 +138,8 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   const q=new URLSearchParams(location.search);
   let p=parseInt(q.get('p')||(location.hash.match(/\d+/)||[])[0]||'40',10);
   let i=S.findIndex(s=>s.p===p); if(i<0){i=0;p=40}
-  const name=(q.get('ism')||'').trim().slice(0,40);
+  const fixed=document.documentElement.dataset.ism||'';
+  const name=(fixed||q.get('ism')||'').trim().slice(0,40);
   const $=id=>document.getElementById(id);
   const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ');
   if(name){$('gHi').textContent='Hurmatli';const g=$('gName');g.textContent=name+'!';g.hidden=false;const h=$('hName');h.textContent=name;h.hidden=false;}
