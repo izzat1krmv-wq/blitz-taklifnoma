@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blitz — sizga muhim xabar</title>
+<meta property="og:title" content="Sizga muhim xabar bor!">
+<meta property="og:description" content="Blitz nemis tili markazi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shodiyona, g'ururli, qisqa — bitta tabrik kartasi.
+   IDEA: yopiq maxfiy xat ochilib, ichidan bosqich medali va bonus chiqadi.
+   PICTURE: katta foiz raqami halqa ichida, ostida 4 bosqichli yo'l.
+   COLOUR/TYPE: Persian Blue fon, cyan foiz, crusta bonus, yellow medal; Unbounded + Golos Text.
+   LAYOUT: bitta ustun, telefon uchun, bir ekran + pastda yo'l xaritasi. */
+:root{color-scheme:light;--blue:#2529D8;--ink:#17171A;--cyan:#0DD3FF;--org:#FF7C30;--yel:#FFBB00;--card:#f3f4ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:17px/1.55 "Golos Text",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.lab{font-size:13px;font-weight:600;color:var(--yel);margin-bottom:10px}
+.btn{font:600 15px Unbounded,Arial,sans-serif;background:var(--org);color:#fff;border:0;border-radius:40px;padding:17px 34px;min-height:44px;cursor:pointer;box-shadow:0 10px 0 #c3531b;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(6px);box-shadow:0 4px 0 #c3531b}.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bl" viewBox="0 0 531 557"><path d="M143.8 550.8C145.3 549.3 145.4 547.6 143.9 548.6C143.3 549.0 143.9 547.3 145.3 544.9C146.7 542.5 151.3 534.5 155.5 527.1C159.8 519.7 164.1 512.0 165.2 510.1C166.3 508.1 170.9 500.2 175.3 492.5C179.7 484.8 184.4 476.6 185.7 474.3C187.0 471.9 194.2 459.3 201.8 446.3C209.3 433.2 216.6 420.3 218.0 417.7C219.4 415.0 221.4 411.8 222.5 410.6C223.6 409.4 224.7 407.5 224.8 406.4C225.0 405.4 225.5 404.3 225.9 404.0C226.3 403.7 230.6 396.3 235.5 387.6C240.5 378.8 245.5 370.1 246.7 368.1C248.0 366.1 249.3 363.8 249.7 363.0C250.1 362.2 252.3 358.2 254.7 354.2C257.1 350.1 259.0 346.5 259.0 346.0C259.0 345.3 231.1 322.9 225.4 319.0C219.0 314.6 209.5 306.7 209.8 305.8C209.9 305.3 209.6 305.1 209.1 305.4C208.6 305.7 205.4 303.9 201.9 301.4C166.3 275.1 126.1 249.6 99.5 236.2C93.1 233.0 88.3 230.0 88.7 229.5C89.1 229.1 89.0 229.0 88.3 229.4C87.7 229.7 81.8 227.7 75.3 224.9C59.8 218.1 58.4 217.6 52.5 215.5C49.8 214.6 46.6 213.4 45.5 213.0C41.2 211.2 27.9 207.0 17.0 203.9C10.7 202.1 5.1 200.3 4.6 199.8L3.6 199.0L4.9 191.3C8.1 171.1 19.7 159.5 41.9 154.0C50.1 151.9 56.1 151.3 76.2 150.3L87.9 149.8L90.9 144.5C93.7 139.5 100.0 133.5 103.1 132.8C103.9 132.6 104.8 132.2 105.1 131.7C105.9 130.6 115.4 127.3 122.5 125.5C133.3 122.9 145.1 121.8 169.0 121.1L192.5 120.5L196.6 113.5C198.9 109.7 205.4 98.4 211.1 88.5C216.8 78.6 222.3 69.8 223.2 68.8C224.1 67.9 224.6 66.9 224.3 66.6C224.0 66.4 226.0 62.4 228.7 57.8C231.5 53.2 237.9 42.1 243.1 33.1C248.3 24.1 254.1 14.0 256.0 10.6L259.6 4.5L356.5 4.2C412.3 4.1 453.8 4.4 454.3 4.9C455.1 5.7 434.4 42.9 430.8 47.1C430.1 48.0 429.4 49.1 429.3 49.6C429.1 50.8 421.8 63.5 400.9 99.5C399.6 101.7 398.2 103.8 397.7 104.1C397.2 104.4 396.8 105.1 396.7 105.6C396.6 106.1 396.1 106.4 395.7 106.2C395.2 106.1 395.1 106.4 395.5 107.0C396.0 107.8 390.9 117.4 386.0 125.0C385.4 125.8 384.7 127.2 384.3 128.0C383.9 128.8 379.6 136.5 374.7 145.0C369.7 153.5 364.6 162.5 363.2 165.0C361.8 167.4 358.3 173.4 355.3 178.3C352.4 183.1 350.0 187.3 350.0 187.5C350.0 187.8 348.2 190.9 346.0 194.5C343.8 198.1 342.0 201.7 342.0 202.5L342.0 204.0L433.9 204.0L525.7 204.0L525.5 206.2C525.3 207.5 522.8 212.6 520.0 217.5C515.2 225.8 509.6 235.6 502.5 248.5C501.0 251.2 499.4 253.9 499.0 254.5C498.6 255.1 496.9 258.0 495.3 261.0C485.8 278.5 479.3 289.8 478.0 291.0C477.7 291.3 477.4 292.0 477.3 292.7C477.0 293.9 471.1 304.1 470.1 305.0C469.7 305.3 469.4 306.0 469.3 306.7C469.1 307.4 465.6 313.8 461.5 321.0C457.4 328.3 454.0 334.3 454.0 334.5C454.0 334.6 450.6 340.5 446.5 347.6C442.4 354.7 437.1 364.0 434.8 368.2C432.5 372.4 430.3 375.7 429.9 375.5C429.5 375.2 429.3 375.8 429.4 376.8C429.4 377.7 428.9 378.4 428.2 378.2C427.4 378.1 427.1 378.4 427.4 378.9C428.3 380.3 425.9 385.0 424.7 384.3C424.1 384.0 424.0 384.2 424.4 384.9C424.8 385.5 424.1 387.5 422.8 389.3C421.5 391.0 420.5 392.7 420.5 393.0C420.5 393.7 409.0 414.6 402.9 425.0C400.0 429.9 398.3 432.9 391.0 446.0C384.9 456.9 383.6 459.2 376.0 472.5C372.5 478.6 367.8 486.9 365.5 491.0C354.7 510.3 351.7 515.6 351.0 516.5C350.6 517.0 348.2 521.3 345.7 526.0C343.2 530.7 338.9 538.3 336.2 543.0L331.3 551.5L237.0 551.8L142.6 552.0L143.8 550.8Z"/></symbol></svg>
+
+<style>
+#gate{position:fixed;inset:0;z-index:20;background:var(--blue);display:grid;place-items:center;padding:24px;text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+#gate.open{transform:scale(1.15);opacity:0;pointer-events:none}
+.env{width:min(64vw,250px);margin:0 auto 30px;position:relative;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.dot{position:absolute;top:-8px;right:-8px;width:34px;height:34px;border-radius:50%;background:var(--org);color:#fff;font:800 17px/34px Unbounded,Arial;box-shadow:0 0 0 0 rgba(255,124,48,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 16px rgba(255,124,48,0)}100%{box-shadow:0 0 0 0 rgba(255,124,48,0)}}
+#gate h1{font-size:clamp(26px,7vw,38px);font-weight:800;margin-bottom:10px}
+#gate p{margin:0 0 30px;color:#d9dbff}
+</style>
+<div id="gate" role="dialog" aria-label="Xabarni ochish">
+  <div>
+    <div class="env">
+      <svg viewBox="0 0 250 180" aria-hidden="true">
+        <rect x="6" y="30" width="238" height="144" rx="16" fill="#fff"/>
+        <path d="M6 46l119 78 119-78V46c0-9-7-16-16-16H22c-9 0-16 7-16 16z" fill="#0DD3FF"/>
+        <path d="M6 174l92-70M244 174l-92-70" stroke="#e3e5ff" stroke-width="4"/>
+        <circle cx="125" cy="108" r="26" fill="#2529D8"/>
+        <svg x="109" y="91" width="32" height="34" viewBox="0 0 531 557"><use href="#bl" fill="#fff"/></svg>
+      </svg>
+      <span class="dot">1</span>
+    </div>
+    <div class="lab" id="gHi">Blitz nemis tili markazidan</div>
+    <h1>Sizga muhim xabar bor!</h1>
+    <p>Xabarni o'qish uchun pastdagi tugmani bosing</p>
+    <button class="btn" id="openBtn">Kirish</button>
+  </div>
+</div>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:clamp(36px,7vw,72px) max(6vw,18px) 40px;text-align:center}
+.hero .bg{position:absolute;right:-30%;top:-8%;width:min(120vw,700px);opacity:.1;transform:rotate(8deg)}
+.wrap{max-width:560px;margin:0 auto;position:relative}
+.logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
+.logo b{font:800 26px Unbounded,Arial,sans-serif}.logo small{display:block;font-size:11px;opacity:.8;margin-top:-2px;text-align:left}
+.hero h1{font-size:clamp(34px,9vw,54px);font-weight:800}
+.who{font-size:19px;color:#e2e4ff;margin:12px 0 0}
+.ring{position:relative;width:min(70vw,250px);aspect-ratio:1;margin:30px auto 26px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:18}
+.ring .tr{stroke:rgba(255,255,255,.14)}.ring .pr{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:grid;place-content:center}
+.ring .num b{font:800 clamp(46px,14vw,66px)/1 Unbounded,Arial,sans-serif}
+.ring .num span{font-size:14px;color:#d6d8ff;margin-top:6px}
+.closed{font-size:clamp(19px,5vw,22px);font-weight:600;margin:0 auto;max-width:440px}
+.closed em{font-style:normal;color:var(--cyan)}
+.bonus{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:#fff;color:var(--ink);border-radius:24px;padding:14px 24px;box-shadow:0 18px 36px rgba(0,0,0,.25)}
+.bonus b{font:800 clamp(24px,7vw,32px)/1 Unbounded,Arial,sans-serif;color:var(--org);white-space:nowrap}
+.bonus span{text-align:left;font-weight:600;font-size:15px;line-height:1.3}
+canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+</style>
+<canvas id="cf" aria-hidden="true"></canvas>
+<section class="hero">
+  <svg class="bg" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#0DD3FF"/></svg>
+  <div class="wrap">
+    <div class="logo"><svg width="44" height="46" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg><div><b>Blitz</b><small>nemis tili markazi</small></div></div>
+    <div class="lab">Qarzdorlik undirish rejasi</div>
+    <h1>Tabriklaymiz!</h1>
+    <p class="who" id="who"></p>
+    <div class="ring">
+      <svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pr" id="arc" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
+      <div class="num"><b id="pct">0%</b><span id="pctLab">reja bajarildi</span></div>
+    </div>
+    <p class="closed" id="closed"></p>
+    <div class="bonus"><b>+100 000</b><span>so'm bonus<br>sizniki!</span></div>
+  </div>
+</section>
+
+<style>
+.next{background:#fff;color:var(--ink);border-radius:32px 32px 0 0;padding:clamp(32px,6vw,52px) max(6vw,18px) 40px}
+.next .lab{color:var(--org)}
+.next h2{font-size:clamp(24px,6.5vw,34px);margin-bottom:10px}
+.gap{font-size:18px;color:#4a4b5c;margin:0 0 24px}.gap b{color:var(--blue)}
+.road{list-style:none;padding:0;margin:0;position:relative}
+.road:before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:4px;background:#e3e5ff;border-radius:2px}
+.road li{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0}
+.mk{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:800 13px Unbounded,Arial;background:#e3e5ff;color:#8a8cb8;position:relative;z-index:1}
+.road .t{font-weight:600}.road .t small{display:block;font-weight:400;color:#6b6d85;font-size:14px}
+.road .r{font:600 14px Unbounded,Arial;white-space:nowrap;color:#8a8cb8}
+.road li.done .mk{background:var(--blue);color:#fff}.road li.done .r{color:var(--blue)}
+.road li.now .mk{background:var(--org);color:#fff;box-shadow:0 0 0 6px rgba(255,124,48,.22)}
+.road li.now .r{color:var(--org)}
+.road li.goal .mk{background:#fff;border:3px dashed var(--org);color:var(--org)}.road li.goal .r{color:var(--org)}
+.sum{margin-top:22px;background:var(--card);border-radius:22px;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sum div{font-weight:600}.sum small{display:block;font-weight:400;color:#6b6d85;font-size:14px}
+.sum b{font:800 22px Unbounded,Arial;color:var(--blue);white-space:nowrap}
+.motto{margin:26px 0 0;font:600 18px/1.45 Unbounded,Arial,sans-serif;text-align:center;color:var(--blue)}
+footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
+</style>
+<section class="next">
+  <div class="wrap">
+    <div class="lab" id="nLab">Keyingi maqsad</div>
+    <h2 id="nH"></h2>
+    <p class="gap" id="nGap"></p>
+    <ol class="road" id="road"></ol>
+    <div class="sum"><div>Shu oy jami ishlab olingan bonus<small id="sumSm"></small></div><b id="sumB"></b></div>
+    <p class="motto" id="motto"></p>
+    <footer>Blitz nemis tili markazi · Rahbariyat</footer>
+  </div>
+</section>
+
+<script>
+{
+  const S=[{p:40,d:5},{p:60,d:10},{p:85,d:15},{p:98,d:20}];
+  const q=new URLSearchParams(location.search);
+  let p=parseInt(q.get('p')||(location.hash.match(/\d+/)||[])[0]||'40',10);
+  let i=S.findIndex(s=>s.p===p); if(i<0){i=0;p=40}
+  const name=(q.get('ism')||'').trim().slice(0,40);
+  const $=id=>document.getElementById(id);
+  const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ');
+  if(name){$('gHi').textContent='Hurmatli '+name+'!';}
+  $('who').textContent=(name?name+', siz':'Siz')+' oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
+  $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';
+  const earned=(i+1)*100000;
+  $('sumB').textContent=fmt(earned)+' so\'m';
+  $('sumSm').textContent=(i+1)+' ta bosqich yopildi, 4 tadan';
+  $('road').innerHTML=S.map((s,k)=>{
+    const c=k<i?'done':k===i?'now':k===i+1?'goal':'';
+    const st=k<=i?'✓ +100 000':(k===i+1?'Navbatdagi':'+100 000');
+    return `<li class="${c}"><span class="mk">${s.p}%</span><span class="t">${s.p}% reja<small>Oyning ${s.d}-kunigacha</small></span><span class="r">${st}</span></li>`}).join('');
+  if(i<3){
+    const n=S[i+1];
+    $('nH').textContent=n.p+'% — oyning '+n.d+'-kunigacha';
+    $('nGap').innerHTML='Maqsadgacha yana <b>'+(n.p-p)+'%</b> qoldi. Uni yopsangiz, yana <b>+100 000 so\'m</b> bonus sizniki!';
+    $('motto').textContent=['Yaxshi boshlanish — yarim g\'alaba. Tezlikni pasaytirmang!','Yarim yo\'ldan oshdingiz. Eng qizig\'i oldinda!','Marraga juda oz qoldi. Oxirgi qadamni ham birga bosamiz!'][i];
+  }else{
+    $('nLab').textContent='Barcha bosqichlar yopildi';
+    $('nH').textContent='Siz bu oyning chempionisiz!';
+    $('nGap').innerHTML='To\'rttala bosqichning hammasini muddatida yopdingiz va <b>400 000 so\'m</b> bonusni to\'liq qo\'lga kiritdingiz.';
+    $('motto').textContent='Natijangiz butun jamoaga o\'rnak. Keyingi oyda ham shunday davom eting!';
+  }
+
+  const cv=$('cf'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(){
+    if(reduce)return;
+    cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
+    const cols=['#0DD3FF','#FF7C30','#FFBB00','#ffffff','#0389FF'];
+    const P=Array.from({length:170},()=>({x:cv.width/2,y:cv.height*.45,vx:(Math.random()-.5)*16*devicePixelRatio,vy:(-Math.random()*16-4)*devicePixelRatio,s:(5+Math.random()*6)*devicePixelRatio,a:Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));
+    const t0=performance.now();
+    const step=t=>{cx.clearRect(0,0,cv.width,cv.height);
+      for(const o of P){o.vy+=.35*devicePixelRatio;o.vx*=.99;o.x+=o.vx;o.y+=o.vy;o.a+=.12;cx.save();cx.translate(o.x,o.y);cx.rotate(o.a);cx.fillStyle=o.c;cx.fillRect(-o.s/2,-o.s/4,o.s,o.s/2);cx.restore()}
+      if(t-t0<4500)requestAnimationFrame(step);else cx.clearRect(0,0,cv.width,cv.height)};
+    requestAnimationFrame(step);
+  }
+  function count(){
+    const L=540.35;$('arc').style.strokeDashoffset=L*(1-p/100);
+    if(reduce){$('pct').textContent=p+'%';return}
+    const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);$('pct').textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+  }
+  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove()},950);setTimeout(()=>{count();burst()},350)});
+}
+</script>
+</body>
+</html>
