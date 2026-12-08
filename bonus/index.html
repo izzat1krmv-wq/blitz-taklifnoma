@@ -36,6 +36,7 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
 @keyframes ping{70%{box-shadow:0 0 0 16px rgba(255,124,48,0)}100%{box-shadow:0 0 0 0 rgba(255,124,48,0)}}
 #gate h1{font-size:clamp(26px,7vw,38px);font-weight:800;margin-bottom:10px}
 #gate p{margin:0 0 30px;color:#d9dbff}
+.gname{font:800 clamp(34px,10vw,56px)/1.05 Unbounded,Arial,sans-serif;color:var(--cyan);margin:-2px 0 18px;text-wrap:balance;overflow-wrap:anywhere}
 </style>
 <div id="gate" role="dialog" aria-label="Xabarni ochish">
   <div>
@@ -50,6 +51,7 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
       <span class="dot">1</span>
     </div>
     <div class="lab" id="gHi">Blitz nemis tili markazidan</div>
+    <div class="gname" id="gName" hidden></div>
     <h1>Sizga muhim xabar bor!</h1>
     <p>Xabarni o'qish uchun pastdagi tugmani bosing</p>
     <button class="btn" id="openBtn">Kirish</button>
@@ -63,6 +65,7 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
 .logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
 .logo b{font:800 26px Unbounded,Arial,sans-serif}.logo small{display:block;font-size:11px;opacity:.8;margin-top:-2px;text-align:left}
 .hero h1{font-size:clamp(34px,9vw,54px);font-weight:800}
+.hname{display:inline-block;margin:18px 0 4px;padding:12px 26px;border-radius:22px;background:var(--yel);color:var(--ink);font:800 clamp(32px,9.5vw,52px)/1.08 Unbounded,Arial,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-2deg);overflow-wrap:anywhere;max-width:100%}
 .who{font-size:19px;color:#e2e4ff;margin:12px 0 0}
 .ring{position:relative;width:min(70vw,250px);aspect-ratio:1;margin:30px auto 26px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -85,6 +88,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
     <div class="logo"><svg width="44" height="46" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg><div><b>Blitz</b><small>nemis tili markazi</small></div></div>
     <div class="lab">Qarzdorlik undirish rejasi</div>
     <h1>Tabriklaymiz!</h1>
+    <div class="hname" id="hName" hidden></div>
     <p class="who" id="who"></p>
     <div class="ring">
       <svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pr" id="arc" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
@@ -137,8 +141,8 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   const name=(q.get('ism')||'').trim().slice(0,40);
   const $=id=>document.getElementById(id);
   const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ');
-  if(name){$('gHi').textContent='Hurmatli '+name+'!';}
-  $('who').textContent=(name?name+', siz':'Siz')+' oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
+  if(name){$('gHi').textContent='Hurmatli';const g=$('gName');g.textContent=name+'!';g.hidden=false;const h=$('hName');h.textContent=name;h.hidden=false;}
+  $('who').textContent='Siz oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
   $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';
   const earned=(i+1)*100000;
   $('sumB').textContent=fmt(earned)+' so\'m';
