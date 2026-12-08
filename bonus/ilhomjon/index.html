@@ -151,7 +151,7 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   $('sumSm').textContent=(i+1)+' ta bosqich yopildi, 4 tadan';
   $('road').innerHTML=S.map((s,k)=>{
     const c=k<i?'done':k===i?'now':k===i+1?'goal':'';
-    const st=k<=i?'✓ +100 000':(k===i+1?'+100 000<small>sizni kutmoqda!</small>':'+100 000');
+    const st=k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
     return `<li class="${c}"><span class="mk">${s.p}%</span><span class="t">${s.p}% reja<small>Oyning ${s.d}-kunigacha</small></span><span class="r">${st}</span></li>`}).join('');
   if(i<3){
     const n=S[i+1];
