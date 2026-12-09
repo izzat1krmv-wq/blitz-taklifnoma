@@ -114,6 +114,7 @@ canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .road li.done .mk{background:var(--blue);color:#fff}.road li.done .r{color:var(--blue)}
 .road li.now .mk{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(37,41,216,.2)}
 .road li.now .r{color:var(--blue)}
+.road li.miss .mk{background:#f1f1f5;color:#a5a6b8;text-decoration:line-through}.road li.miss .t{color:#9b9cad}.road li.miss .r{color:#a5a6b8}
 .road li.goal .mk{background:#fff;border:3px dashed var(--org);color:var(--org)}.road li.goal .r{color:var(--org)}
 .card{position:relative;overflow:hidden;margin-top:26px;border-radius:24px;padding:22px 22px 20px;color:#fff;aspect-ratio:1.586;max-height:340px;display:flex;flex-direction:column;
 background:radial-gradient(120% 90% at 100% 0%,#0DD3FF 0%,rgba(13,211,255,0) 55%),linear-gradient(135deg,#2529D8 0%,#1a1db0 55%,#17171A 130%);box-shadow:0 22px 44px rgba(37,41,216,.35),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -163,32 +164,38 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   const S=[{p:40,d:5},{p:60,d:10},{p:85,d:15},{p:98,d:20}];
   const q=new URLSearchParams(location.search);
   let p=parseInt(q.get('p')||(location.hash.match(/\d+/)||[])[0]||'40',10);
-  let i=S.findIndex(s=>s.p===p); if(i<0){i=0;p=40}
+  const miss=p===0;
+  let i=S.findIndex(s=>s.p===p); if(miss){i=-1;p=60}else if(i<0){i=0;p=40}
   const fixed=document.documentElement.dataset.ism||'';
   const name=(fixed||q.get('ism')||'').trim().slice(0,40);
   const $=id=>document.getElementById(id);
   const fmt=n=>n.toLocaleString('ru-RU').replace(/ |,/g,' ');
   if(name){$('gHi').textContent='Hurmatli';const g=$('gName');g.textContent=name+'!';g.hidden=false;const h=$('hName');h.textContent=name;h.hidden=false;}
-  $('who').textContent='Siz oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
-  $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';
+  if(miss){document.querySelector('.hero h1').textContent='Imkoniyat hali bor!';$('pctLab').textContent='keyingi marra';document.querySelector('.bonus span').innerHTML='so\'m bonus<br>sizni kutmoqda!';$('who').textContent='Oyning 5-kunigacha bo\'lgan 40% bosqichi bu safar yopilmadi. Lekin oy hali tugamadi!';$('closed').innerHTML='Keyingi marra — <em>60%</em>, oyning 10-kunigacha';}
+  else{$('who').textContent='Siz oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
+  $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';}
   const earned=(i+1)*100000;
   $('sumSm').textContent=(i+1)+' / 4';
   if(name)$('cHold').textContent=name;
-  $('cIn').textContent='+100 000 so\'m';
+  $('cIn').textContent=miss?'60% da +100 000':'+100 000 so\'m';
   let cardDone=false;
-  const runCard=()=>{if(cardDone)return;cardDone=true;const from=earned-100000;
+  const runCard=()=>{if(cardDone)return;cardDone=true;if(miss){$('cIn').classList.add('on');return}const from=earned-100000;
     if(reduce){$('sumB').textContent=fmt(earned);$('cIn').classList.add('on');return}
     $('sumB').textContent=fmt(from);$('cIn').classList.add('on');
     const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);$('sumB').textContent=fmt(Math.round((from+100000*(1-Math.pow(1-k,3)))/1000)*1000);if(k<1)requestAnimationFrame(f)};
     setTimeout(()=>requestAnimationFrame(f),400)};
-  $('sumB').textContent=fmt(earned-100000);
+  $('sumB').textContent=fmt(Math.max(0,earned-100000));
   const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!document.getElementById('gate')){runCard();cio.disconnect()}},{threshold:.6});
   cio.observe(document.querySelector('.card'));
   $('road').innerHTML=S.map((s,k)=>{
-    const c=k<i?'done':k===i?'now':k===i+1?'goal':'';
-    const st=k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
+    const c=miss?(k===0?'miss':k===1?'goal':''):k<i?'done':k===i?'now':k===i+1?'goal':'';
+    const st=miss&&k===0?'yopilmadi':k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
     return `<li class="${c}"><span class="mk">${s.p}%</span><span class="t">${s.p}% reja<small>Oyning ${s.d}-kunigacha</small></span><span class="r">${st}</span></li>`}).join('');
-  if(i<3){
+  if(miss){
+    $('nH').textContent='60% — oyning 10-kunigacha';
+    $('nGap').innerHTML='Shu bosqichni yopsangiz, <b>+100 000 so\'m</b> bonus sizniki. Undan keyin 85% va 98% — yana <b>200 000 so\'m</b>!';
+    $('motto').textContent='Bitta bosqich — hali hammasi emas. 60% ni birga yopamiz!';
+  }else if(i<3){
     const n=S[i+1];
     $('nH').textContent=n.p+'% — oyning '+n.d+'-kunigacha';
     $('nGap').innerHTML='Maqsadgacha yana <b>'+(n.p-p)+'%</b> qoldi. Uni yopsangiz, yana <b>+100 000 so\'m</b> bonus sizniki!';
@@ -202,7 +209,7 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
 
   const cv=$('cf'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function burst(){
-    if(reduce)return;
+    if(reduce||miss)return;
     cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
     const cols=['#0DD3FF','#FF7C30','#FFBB00','#ffffff','#0389FF'];
     const P=Array.from({length:170},()=>({x:cv.width/2,y:cv.height*.45,vx:(Math.random()-.5)*16*devicePixelRatio,vy:(-Math.random()*16-4)*devicePixelRatio,s:(5+Math.random()*6)*devicePixelRatio,a:Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));
