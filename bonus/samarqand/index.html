@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samarqand jamoasi — sizga muhim xabar</title>
+<title>Samarqand jamoasi, sizga muhim xabar bor!</title>
 <meta property="og:title" content="Samarqand jamoasi, sizga muhim xabar bor!">
 <meta property="og:description" content="Blitz nemis tili markazi">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* SAMARQAND: 40% yopilmagan jamoa uchun ruhlantiruvchi versiya — konfettisiz, keyingi marraga undaydi.
+/* VOICE: shodiyona, g'ururli, qisqa — bitta tabrik kartasi.
    IDEA: yopiq maxfiy xat ochilib, ichidan bosqich medali va bonus chiqadi.
    PICTURE: katta foiz raqami halqa ichida, ostida 4 bosqichli yo'l.
    COLOUR/TYPE: Persian Blue fon, cyan foiz, crusta bonus, yellow medal; Unbounded + Golos Text.
@@ -50,8 +50,8 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
       </svg>
       <span class="dot">1</span>
     </div>
-    <div class="lab" id="gHi">Hurmatli</div>
-    <div class="gname" id="gName">Samarqand jamoasi!</div>
+    <div class="lab" id="gHi">Blitz nemis tili markazidan</div>
+    <div class="gname" id="gName" hidden></div>
     <h1>Sizga muhim xabar bor!</h1>
     <p>Xabarni o'qish uchun pastdagi tugmani bosing</p>
     <button class="btn" id="openBtn">Kirish</button>
@@ -65,15 +65,13 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
 .logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
 .logo b{font:800 26px Unbounded,Arial,sans-serif}.logo small{display:block;font-size:11px;opacity:.8;margin-top:-2px;text-align:left}
 .hero h1{font-size:clamp(34px,9vw,54px);font-weight:800}
-.hname{display:inline-block;margin:18px 0 4px;padding:12px 26px;border-radius:22px;background:var(--yel);color:var(--ink);font:800 clamp(26px,8vw,44px)/1.08 Unbounded,Arial,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-2deg);overflow-wrap:anywhere;max-width:100%}
-.who{font-size:19px;color:#e2e4ff;margin:14px auto 0;max-width:440px}
-.who b{color:#fff}
+.hname{display:inline-block;margin:18px 0 4px;padding:12px 26px;border-radius:22px;background:var(--yel);color:var(--ink);font:800 clamp(32px,9.5vw,52px)/1.08 Unbounded,Arial,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-2deg);overflow-wrap:anywhere;max-width:100%}
+.who{font-size:19px;color:#e2e4ff;margin:12px 0 0}
 .ring{position:relative;width:min(70vw,250px);aspect-ratio:1;margin:30px auto 26px}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:18}
-.ring .tr{stroke:rgba(255,255,255,.14)}.ring .pr{stroke:var(--org);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.ring .tr{stroke:rgba(255,255,255,.14)}.ring .pr{stroke:var(--cyan);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
 .ring .num{position:absolute;inset:0;display:grid;place-content:center}
-.ring .num small{font:600 13px Unbounded,Arial,sans-serif;color:var(--yel);margin-bottom:6px}
 .ring .num b{font:800 clamp(46px,14vw,66px)/1 Unbounded,Arial,sans-serif}
 .ring .num span{font-size:14px;color:#d6d8ff;margin-top:6px}
 .closed{font-size:clamp(19px,5vw,22px);font-weight:600;margin:0 auto;max-width:440px}
@@ -81,21 +79,23 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
 .bonus{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:#fff;color:var(--ink);border-radius:24px;padding:14px 24px;box-shadow:0 18px 36px rgba(0,0,0,.25)}
 .bonus b{font:800 clamp(24px,7vw,32px)/1 Unbounded,Arial,sans-serif;color:var(--org);white-space:nowrap}
 .bonus span{text-align:left;font-weight:600;font-size:15px;line-height:1.3}
+canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 </style>
+<canvas id="cf" aria-hidden="true"></canvas>
 <section class="hero">
   <svg class="bg" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#0DD3FF"/></svg>
   <div class="wrap">
     <div class="logo"><svg width="44" height="46" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg><div><b>Blitz</b><small>nemis tili markazi</small></div></div>
     <div class="lab">Qarzdorlik undirish rejasi</div>
     <h1>Imkoniyat hali bor!</h1>
-    <div class="hname" id="hName">Samarqand jamoasi</div>
-    <p class="who">Oyning 5-kunigacha bo'lgan <b>40%</b> bosqichi bu safar yopilmadi. Lekin oy hali tugamadi — har bir keyingi bosqich sizni kutmoqda.</p>
+    <div class="hname" id="hName" hidden></div>
+    <p class="who" id="who"></p>
     <div class="ring">
       <svg viewBox="0 0 200 200"><circle class="tr" cx="100" cy="100" r="86"/><circle class="pr" id="arc" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="540.35"/></svg>
-      <div class="num"><small>Keyingi marra</small><b id="pct">0%</b><span>oyning 10-kunigacha</span></div>
+      <div class="num"><b id="pct">0%</b><span id="pctLab">keyingi marra</span></div>
     </div>
-    <p class="closed">Hali <em>3 ta bosqich</em> va <em>300 000 so'm</em> bonus ochiq</p>
-    <div class="bonus"><b>+100 000</b><span>so'm har bir<br>yopilgan bosqichga</span></div>
+    <p class="closed" id="closed"></p>
+    <div class="bonus"><b>+100 000</b><span>so'm bonus<br>sizni kutmoqda!</span></div>
   </div>
 </section>
 
@@ -111,56 +111,83 @@ h1,h2,h3,.u{font-family:Unbounded,Arial,sans-serif;line-height:1.1;margin:0;text
 .road .t{font-weight:600}.road .t small{display:block;font-weight:400;color:#6b6d85;font-size:14px}
 .road .r{font:600 14px Unbounded,Arial;white-space:nowrap;color:#8a8cb8;text-align:right}
 .road .r small{display:block;font:600 12px "Golos Text",Arial,sans-serif;margin-top:2px}
-.road li.miss .mk{background:#f1f1f5;color:#a5a6b8;text-decoration:line-through}.road li.miss .t{color:#9b9cad}.road li.miss .r{color:#a5a6b8;font-size:12px}
-.road li.goal .mk{background:#fff;border:3px dashed var(--org);color:var(--org);box-shadow:0 0 0 6px rgba(255,124,48,.15)}.road li.goal .r{color:var(--org)}
-.road li.open .r{color:var(--blue)}
-.plan{margin-top:26px;border-radius:24px;padding:22px;background:var(--card)}
-.plan h3{font-size:17px;margin-bottom:12px;color:var(--blue)}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
-.plan li i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 13px Unbounded,Arial}
+.road li.done .mk{background:var(--blue);color:#fff}.road li.done .r{color:var(--blue)}
+.road li.now .mk{background:var(--blue);color:#fff;box-shadow:0 0 0 6px rgba(37,41,216,.2)}
+.road li.now .r{color:var(--blue)}
+.road li.miss .mk{background:#f1f1f5;color:#a5a6b8;text-decoration:line-through}.road li.miss .t{color:#9b9cad}.road li.miss .r{color:#a5a6b8}
+.road li.goal .mk{background:#fff;border:3px dashed var(--org);color:var(--org)}.road li.goal .r{color:var(--org)}
+.card{position:relative;overflow:hidden;margin-top:26px;border-radius:24px;padding:22px 22px 20px;color:#fff;aspect-ratio:1.586;max-height:340px;display:flex;flex-direction:column;
+background:radial-gradient(120% 90% at 100% 0%,#0DD3FF 0%,rgba(13,211,255,0) 55%),linear-gradient(135deg,#2529D8 0%,#1a1db0 55%,#17171A 130%);box-shadow:0 22px 44px rgba(37,41,216,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:shine 3.2s 1.2s ease-in-out infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.cbg{position:absolute;right:-18%;bottom:-30%;width:70%;opacity:.08}
+.ctop{display:flex;justify-content:space-between;align-items:center;position:relative}
+.cbr{display:inline-flex;align-items:center;gap:8px;font:800 16px Unbounded,Arial,sans-serif}
+.cst{font-size:12px;font-weight:600;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 10px}
+.chip{flex:none;width:46px;height:34px;border-radius:7px;margin:14px 0 0;background:linear-gradient(135deg,#ffd76a,#FFBB00 50%,#d99500);position:relative;display:grid;grid-template-rows:repeat(3,1fr);padding:5px 6px;gap:3px}
+.chip i{border:1px solid rgba(120,80,0,.45);border-radius:2px}
+.clab{margin-top:auto;font-size:13px;color:#d9dbff;position:relative}
+.cbal{display:flex;align-items:baseline;gap:8px;position:relative}
+.cbal b{font:800 clamp(30px,9vw,42px)/1.1 Unbounded,Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbal span{font:600 16px Unbounded,Arial,sans-serif;color:#0DD3FF}
+.cbot{display:flex;justify-content:space-between;gap:12px;margin-top:12px;position:relative}
+.cbot small{display:block;font-size:11px;color:#c9cbff}
+.cbot span{font:600 14px Unbounded,Arial,sans-serif;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.cbot .cr{text-align:right;flex:none}
+.cin{position:absolute;right:20px;top:58px;font:800 16px Unbounded,Arial;color:#FFBB00;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.cin.on{opacity:1;transform:none}
 .motto{margin:26px 0 0;font:600 18px/1.45 Unbounded,Arial,sans-serif;text-align:center;color:var(--blue)}
 footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
 </style>
 <section class="next">
   <div class="wrap">
-    <div class="lab">Keyingi maqsad</div>
-    <h2>60% — oyning 10-kunigacha</h2>
-    <p class="gap">Shu bosqichni yopsangiz, <b>+100 000 so'm</b> bonus sizniki. Undan keyin 85% va 98% — yana <b>200 000 so'm</b>.</p>
-    <ol class="road">
-      <li class="miss"><span class="mk">40%</span><span class="t">40% reja<small>Oyning 5-kunigacha</small></span><span class="r">yopilmadi</span></li>
-      <li class="goal"><span class="mk">60%</span><span class="t">60% reja<small>Oyning 10-kunigacha</small></span><span class="r">+100 000<small>sizni kutmoqda!</small></span></li>
-      <li class="open"><span class="mk">85%</span><span class="t">85% reja<small>Oyning 15-kunigacha</small></span><span class="r">+100 000</span></li>
-      <li class="open"><span class="mk">98%</span><span class="t">98% reja<small>Oyning 20-kunigacha</small></span><span class="r">+100 000</span></li>
-    </ol>
-    <div class="plan">
-      <h3>Bugundan nima qilamiz?</h3>
-      <ul>
-        <li><i>1</i><span>Qarzdorlar ro'yxatini qayta ko'rib, eng kattalaridan boshlang</span></li>
-        <li><i>2</i><span>Har bir talaba bilan to'lov sanasini aniq kelishib oling</span></li>
-        <li><i>3</i><span>Kun oxirida natijani jamoa bilan solishtirib boring</span></li>
-      </ul>
+    <div class="lab" id="nLab">Keyingi maqsad</div>
+    <h2 id="nH"></h2>
+    <p class="gap" id="nGap"></p>
+    <ol class="road" id="road"></ol>
+    <div class="card" aria-label="Bonus hisobi">
+      <svg class="cbg" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>
+      <div class="ctop"><span class="cbr"><svg width="22" height="23" viewBox="0 0 531 557" aria-hidden="true"><use href="#bl" fill="#fff"/></svg>Blitz Bonus</span><span class="cst">Faol</span></div>
+      <div class="chip" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="clab">Bonus hisobingizda</div>
+      <div class="cbal"><b id="sumB">0</b><span>so'm</span></div>
+      <div class="cbot"><div><small>Karta egasi</small><span id="cHold">BLITZ ADMINI</span></div><div class="cr"><small>Bosqichlar</small><span id="sumSm"></span></div></div>
+      <div class="cin" id="cIn"></div>
     </div>
-    <p class="motto">Bitta bosqich — hali hammasi emas. 60% ni birga yopamiz!</p>
+    <p class="motto" id="motto"></p>
     <footer>Blitz nemis tili markazi · Rahbariyat</footer>
   </div>
 </section>
 
 <script>
 {
-  const $=id=>document.getElementById(id);
+  const S=[{p:40,d:5},{p:60,d:10},{p:85,d:15},{p:98,d:20}];
   const q=new URLSearchParams(location.search);
-  const name=(q.get('ism')||'').trim().slice(0,40);
-  if(name){$('gName').textContent=name+'!';$('hName').textContent=name}
+  const p=60;
+  const name=(q.get('ism')||'Samarqand jamoasi').trim().slice(0,40);
+  const $=id=>document.getElementById(id);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const L=540.35,p=60;
+  $('gHi').textContent='Hurmatli';const g=$('gName');g.textContent=name+'!';g.hidden=false;const h=$('hName');h.textContent=name;h.hidden=false;
+  $('who').textContent='Oyning 5-kunigacha bo\'lgan 40% bosqichi bu safar yopilmadi. Lekin oy hali tugamadi!';
+  $('closed').innerHTML='Keyingi marra — <em>60%</em>, oyning 10-kunigacha';
+  $('sumB').textContent='0';$('sumSm').textContent='0 / 4';
+  $('cHold').textContent=name;
+  $('cIn').textContent='60% da +100 000';
+  const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!document.getElementById('gate')){$('cIn').classList.add('on');cio.disconnect()}},{threshold:.6});
+  cio.observe(document.querySelector('.card'));
+  $('road').innerHTML=S.map((s,k)=>{
+    const c=k===0?'miss':k===1?'goal':'';
+    const st=k===0?'yopilmadi':'+100 000<small>sizni kutmoqda!</small>';
+    return `<li class="${c}"><span class="mk">${s.p}%</span><span class="t">${s.p}% reja<small>Oyning ${s.d}-kunigacha</small></span><span class="r">${st}</span></li>`}).join('');
+  $('nH').textContent='60% — oyning 10-kunigacha';
+  $('nGap').innerHTML='Shu bosqichni yopsangiz, <b>+100 000 so\'m</b> bonus sizniki. Undan keyin 85% va 98% — yana <b>200 000 so\'m</b>!';
+  $('motto').textContent='Bitta bosqich — hali hammasi emas. 60% ni birga yopamiz!';
   function count(){
-    $('arc').style.strokeDashoffset=L*(1-p/100);
+    const L=540.35;$('arc').style.strokeDashoffset=L*(1-p/100);
     if(reduce){$('pct').textContent=p+'%';return}
     const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);$('pct').textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
   }
-  $('arc').style.strokeDashoffset=L;
-  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>$('gate').remove(),950);setTimeout(count,350)});
+  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove();cio.disconnect();cio.observe(document.querySelector('.card'))},950);setTimeout(count,350)});
 }
 </script>
 </body>
