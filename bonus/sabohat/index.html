@@ -166,6 +166,7 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   let p=parseInt(q.get('p')||(location.hash.match(/\d+/)||[])[0]||'40',10);
   const miss=p===0;
   let i=S.findIndex(s=>s.p===p); if(miss){i=-1;p=60}else if(i<0){i=0;p=40}
+  const M=miss?[]:(q.get('m')||'').split(/[,\s]+/).map(Number).filter(x=>x<p&&S.some(s=>s.p===x));
   const fixed=document.documentElement.dataset.ism||'';
   const name=(fixed||q.get('ism')||'').trim().slice(0,40);
   const $=id=>document.getElementById(id);
@@ -174,8 +175,8 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   if(miss){document.querySelector('.hero h1').textContent='Imkoniyat hali bor!';$('pctLab').textContent='keyingi marra';document.querySelector('.bonus span').innerHTML='so\'m bonus<br>sizni kutmoqda!';$('who').textContent='Oyning 5-kunigacha bo\'lgan 40% bosqichi bu safar yopilmadi. Lekin oy hali tugamadi!';$('closed').innerHTML='Keyingi marra — <em>60%</em>, oyning 10-kunigacha';}
   else{$('who').textContent='Siz oyning '+S[i].d+'-kunigacha bo\'lgan bosqichni muvaffaqiyatli yopdingiz';
   $('closed').innerHTML='Qarzdorlik undirish rejasining <em>'+p+'%</em> qismi bajarildi';}
-  const earned=(i+1)*100000;
-  $('sumSm').textContent=(i+1)+' / 4';
+  const got=i+1-M.length,earned=got*100000;
+  $('sumSm').textContent=got+' / 4';
   if(name)$('cHold').textContent=name;
   $('cIn').textContent=miss?'60% da +100 000':'+100 000 so\'m';
   let cardDone=false;
@@ -188,8 +189,9 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!document.getElementById('gate')){runCard();cio.disconnect()}},{threshold:.6});
   cio.observe(document.querySelector('.card'));
   $('road').innerHTML=S.map((s,k)=>{
-    const c=miss?(k===0?'miss':k===1?'goal':''):k<i?'done':k===i?'now':k===i+1?'goal':'';
-    const st=miss&&k===0?'yopilmadi':k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
+    const mk=(miss&&k===0)||M.includes(s.p);
+    const c=mk?'miss':miss?(k===1?'goal':''):k<i?'done':k===i?'now':k===i+1?'goal':'';
+    const st=mk?'yopilmadi':k<=i?'✓ +100 000':'+100 000<small>sizni kutmoqda!</small>';
     return `<li class="${c}"><span class="mk">${s.p}%</span><span class="t">${s.p}% reja<small>Oyning ${s.d}-kunigacha</small></span><span class="r">${st}</span></li>`}).join('');
   if(miss){
     $('nH').textContent='60% — oyning 10-kunigacha';
@@ -199,11 +201,12 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
     const n=S[i+1];
     $('nH').textContent=n.p+'% — oyning '+n.d+'-kunigacha';
     $('nGap').innerHTML='Maqsadgacha yana <b>'+(n.p-p)+'%</b> qoldi. Uni yopsangiz, yana <b>+100 000 so\'m</b> bonus sizniki!';
-    $('motto').textContent=['Yaxshi boshlanish — yarim g\'alaba. Tezlikni pasaytirmang!','Yarim yo\'ldan oshdingiz. Eng qizig\'i oldinda!','Marraga juda oz qoldi. Oxirgi qadamni ham birga bosamiz!'][i];
+    if(M.length){$('nGap').innerHTML=M.join('% va ')+'% bosqichi bonusi bu safar o\'tib ketdi, lekin '+p+'% ni yopib, <b>+100 000 so\'m</b> oldingiz. Endi '+n.p+'% gacha yana <b>'+(n.p-p)+'%</b> qoldi — uni yopsangiz, yana <b>+100 000 so\'m</b> sizniki!';$('motto').textContent='Zo\'r qaytish! Endi '+n.p+'% sari — tezlikni pasaytirmang!'}
+    else $('motto').textContent=['Yaxshi boshlanish — yarim g\'alaba. Tezlikni pasaytirmang!','Yarim yo\'ldan oshdingiz. Eng qizig\'i oldinda!','Marraga juda oz qoldi. Oxirgi qadamni ham birga bosamiz!'][i];
   }else{
     $('nLab').textContent='Barcha bosqichlar yopildi';
     $('nH').textContent='Siz bu oyning chempionisiz!';
-    $('nGap').innerHTML='To\'rttala bosqichning hammasini muddatida yopdingiz va <b>400 000 so\'m</b> bonusni to\'liq qo\'lga kiritdingiz.';
+    $('nGap').innerHTML=M.length?'98% marrasiga yetib keldingiz va bu oy <b>'+fmt(earned)+' so\'m</b> bonusni qo\'lga kiritdingiz.':'To\'rttala bosqichning hammasini muddatida yopdingiz va <b>400 000 so\'m</b> bonusni to\'liq qo\'lga kiritdingiz.';
     $('motto').textContent='Natijangiz butun jamoaga o\'rnak. Keyingi oyda ham shunday davom eting!';
   }
 
