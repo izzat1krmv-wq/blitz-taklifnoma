@@ -180,12 +180,12 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
   if(name)$('cHold').textContent=name;
   $('cIn').textContent=miss?'60% da +100 000':'+100 000 so\'m';
   let cardDone=false;
-  const runCard=()=>{if(cardDone)return;cardDone=true;if(miss){$('cIn').classList.add('on');return}const from=earned-100000;
+  const runCard=()=>{if(cardDone)return;cardDone=true;$('cIn').classList.add('on');return;if(miss){$('cIn').classList.add('on');return}const from=earned-100000;
     if(reduce){$('sumB').textContent=fmt(earned);$('cIn').classList.add('on');return}
     $('sumB').textContent=fmt(from);$('cIn').classList.add('on');
     const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);$('sumB').textContent=fmt(Math.round((from+100000*(1-Math.pow(1-k,3)))/1000)*1000);if(k<1)requestAnimationFrame(f)};
     setTimeout(()=>requestAnimationFrame(f),400)};
-  $('sumB').textContent=fmt(Math.max(0,earned-100000));
+  $('sumB').textContent=fmt(earned);
   const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!document.getElementById('gate')){runCard();cio.disconnect()}},{threshold:.6});
   cio.observe(document.querySelector('.card'));
   $('road').innerHTML=S.map((s,k)=>{
@@ -227,7 +227,7 @@ footer{text-align:center;font-size:13px;color:#6b6d85;padding:24px 0 8px}
     if(reduce){$('pct').textContent=p+'%';return}
     const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1500);$('pct').textContent=Math.round(p*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
   }
-  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove();if(!cardDone){cio.disconnect();cio.observe(document.querySelector('.card'))}},950);setTimeout(()=>{count();burst()},350)});
+  $('openBtn').addEventListener('click',()=>{$('gate').classList.add('open');setTimeout(()=>{$('gate').remove();if(!cardDone){cio.disconnect();cio.observe(document.querySelector('.card'))}},950);setTimeout(()=>{count();burst()},350);setTimeout(runCard,3000)});
 }
 </script>
 </body>
